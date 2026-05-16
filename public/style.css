@@ -115,6 +115,19 @@ html, body {
   padding: 8px 20px;
   letter-spacing: 1px;
 }
+.made-by {
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+.made-by span {
+  color: var(--purple-light);
+  font-weight: 700;
+  text-shadow: var(--glow-purple);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+}
 
 /* ════════════════════════════════════ BUTTONS ══ */
 .btn {
