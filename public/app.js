@@ -577,8 +577,13 @@ document.getElementById('btn-copy-room').addEventListener('click', () => {
 document.getElementById('btn-connect').addEventListener('click', () => {
   sfxClick();
   const roomId = document.getElementById('input-room-id').value.trim().toUpperCase();
-  const name   = document.getElementById('input-player-name').value.trim() || 'Player 2';
+  const name   = document.getElementById('input-join-name').value.trim() || 'Player 2';
   document.getElementById('join-error').textContent = '';
+  if (!name) {
+    sfxError();
+    document.getElementById('join-error').textContent = 'Please enter your name!';
+    return;
+  }
   if (!roomId || roomId.length < 4) {
     sfxError();
     document.getElementById('join-error').textContent = 'Please enter a valid Room ID';

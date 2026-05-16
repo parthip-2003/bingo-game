@@ -98,11 +98,19 @@
     </div>
     <div class="join-content">
       <div class="join-card glass-card">
-        <p class="join-subtitle">Enter the Room ID shared by your friend</p>
-        <input type="text" id="input-room-id" placeholder="XXXXXX" maxlength="6"
-               class="room-id-input" autocapitalize="characters" />
+        <p class="join-subtitle">Enter your name and the Room ID</p>
+        <div class="join-name-input">
+          <label class="join-label">YOUR NAME</label>
+          <input type="text" id="input-join-name" placeholder="Enter your name..."
+                 maxlength="15" autocomplete="off" />
+        </div>
+        <div class="join-name-input">
+          <label class="join-label">ROOM ID</label>
+          <input type="text" id="input-room-id" placeholder="XXXXXX" maxlength="6"
+                 class="room-id-input" autocapitalize="characters" />
+        </div>
         <button id="btn-connect" class="btn btn-primary btn-glow">
-          CONNECT
+          🔗 CONNECT
         </button>
         <p id="join-error" class="error-msg"></p>
       </div>

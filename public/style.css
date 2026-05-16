@@ -298,8 +298,15 @@ input[type="text"]::placeholder { color: var(--text-dim); }
   width: 100%; max-width: 420px;
   display: flex; flex-direction: column; gap: 16px;
 }
-.join-card { display: flex; flex-direction: column; gap: 16px; }
+.join-card { display: flex; flex-direction: column; gap: 14px; }
 .join-subtitle { font-size: 14px; color: var(--text-dim); text-align: center; }
+.join-name-input { display: flex; flex-direction: column; gap: 6px; }
+.join-label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+}
 .room-id-input {
   text-align: center;
   font-family: 'Orbitron', sans-serif !important;
