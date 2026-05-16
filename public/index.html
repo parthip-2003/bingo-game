@@ -162,39 +162,42 @@
 
     <!-- BINGO letters -->
     <div class="game-bingo-row">
-      <div class="bingo-letters" id="my-bingo-letters">
-        <span id="my-B" class="bingo-ltr">B</span>
-        <span id="my-I" class="bingo-ltr">I</span>
-        <span id="my-N" class="bingo-ltr">N</span>
-        <span id="my-G" class="bingo-ltr">G</span>
-        <span id="my-O" class="bingo-ltr">O</span>
+      <div class="bingo-block">
+        <div class="bingo-tag you-tag">YOU</div>
+        <div class="bingo-letters" id="my-bingo-letters">
+          <span id="my-B" class="bingo-ltr">B</span>
+          <span id="my-I" class="bingo-ltr">I</span>
+          <span id="my-N" class="bingo-ltr">N</span>
+          <span id="my-G" class="bingo-ltr">G</span>
+          <span id="my-O" class="bingo-ltr">O</span>
+        </div>
       </div>
-      <div class="bingo-letters" id="opp-bingo-letters">
-        <span id="opp-B" class="bingo-ltr">B</span>
-        <span id="opp-I" class="bingo-ltr">I</span>
-        <span id="opp-N" class="bingo-ltr">N</span>
-        <span id="opp-G" class="bingo-ltr">G</span>
-        <span id="opp-O" class="bingo-ltr">O</span>
+      <div class="bingo-block">
+        <div class="bingo-tag opp-tag" id="opp-tag-label">OPPONENT</div>
+        <div class="bingo-letters" id="opp-bingo-letters">
+          <span id="opp-B" class="bingo-ltr">B</span>
+          <span id="opp-I" class="bingo-ltr">I</span>
+          <span id="opp-N" class="bingo-ltr">N</span>
+          <span id="opp-G" class="bingo-ltr">G</span>
+          <span id="opp-O" class="bingo-ltr">O</span>
+        </div>
       </div>
     </div>
 
     <!-- Boards -->
     <div class="boards-wrapper">
-      <!-- My Board -->
-      <div class="board-section">
+      <!-- My Board (full width) -->
+      <div class="board-section solo">
         <div class="board-label" id="my-board-label">MY BOARD</div>
-        <div class="bingo-header small">
+        <div class="bingo-header">
           <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
         </div>
-        <div id="my-board" class="bingo-grid game-grid"></div>
+        <div id="my-board" class="bingo-grid game-grid solo-grid"></div>
       </div>
 
-      <!-- Opponent Board -->
-      <div class="board-section">
-        <div class="board-label" id="opp-board-label">OPPONENT</div>
-        <div class="bingo-header small">
-          <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
-        </div>
+      <!-- Opponent Board (hidden, used for game logic only) -->
+      <div style="display:none;">
+        <div id="opp-board-label">OPPONENT</div>
         <div id="opp-board" class="bingo-grid game-grid"></div>
       </div>
     </div>

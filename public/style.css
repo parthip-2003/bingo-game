@@ -474,11 +474,26 @@ input[type="text"]::placeholder { color: var(--text-dim); }
 .game-bingo-row {
   display: flex;
   gap: 12px;
-  padding: 10px 16px;
+  padding: 8px 16px;
   width: 100%; max-width: 420px;
   justify-content: space-between;
   flex-shrink: 0;
 }
+.bingo-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+.bingo-tag {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+.you-tag  { color: var(--green); }
+.opp-tag  { color: var(--blue); }
 .bingo-letters {
   display: flex; gap: 4px;
   background: var(--glass);
@@ -515,6 +530,13 @@ input[type="text"]::placeholder { color: var(--text-dim); }
   width: 100%; max-width: 420px;
 }
 .board-section { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.board-section.solo { width: 100%; }
+.solo-grid {
+  max-width: 380px !important;
+}
+.solo-grid .cell {
+  font-size: clamp(14px, 4vw, 18px) !important;
+}
 .board-label {
   font-family: 'Orbitron', sans-serif;
   font-size: 10px;
