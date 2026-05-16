@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BINGO — Multiplayer</title>
+  <meta name="description" content="Real-time multiplayer Bingo game. Play with friends on the same WiFi network!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════ HOME SCREEN ══ -->
+  <div id="screen-home" class="screen active">
+    <canvas id="particles-canvas"></canvas>
+    <div class="home-content">
+      <div class="title-glow">
+        <div class="bingo-title">
+          <span class="letter-b">B</span>
+          <span class="letter-i">I</span>
+          <span class="letter-n">N</span>
+          <span class="letter-g">G</span>
+          <span class="letter-o">O</span>
+        </div>
+        <p class="subtitle">MULTIPLAYER EDITION</p>
+      </div>
+
+      <div class="home-buttons">
+        <button id="btn-multiplayer" class="btn btn-primary btn-glow">
+          <span class="btn-icon">🎮</span>
+          MULTIPLAYER
+        </button>
+        <button id="btn-how-to-play" class="btn btn-secondary">
+          <span class="btn-icon">📖</span>
+          HOW TO PLAY
+        </button>
+      </div>
+
+      <div class="wifi-badge">
+        <span>📡</span> LAN / WiFi Multiplayer
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════ HOW TO PLAY SCREEN ══ -->
+  <div id="screen-howto" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" id="btn-back-howto">‹</button>
+      <h2>How to Play</h2>
+    </div>
+    <div class="howto-content glass-card">
+      <div class="howto-step"><span class="step-num">1</span><p>One player creates a room and shares the Room ID</p></div>
+      <div class="howto-step"><span class="step-num">2</span><p>Second player joins using that Room ID</p></div>
+      <div class="howto-step"><span class="step-num">3</span><p>Both players fill their 5×5 board with numbers</p></div>
+      <div class="howto-step"><span class="step-num">4</span><p>Players take turns selecting numbers</p></div>
+      <div class="howto-step"><span class="step-num">5</span><p>Complete rows, columns, or diagonals to cut BINGO letters</p></div>
+      <div class="howto-step"><span class="step-num">6</span><p>First to cut all 5 letters wins! 🏆</p></div>
+      <div class="howto-colors">
+        <div class="color-item"><span class="dot green"></span> Your selected number</div>
+        <div class="color-item"><span class="dot blue"></span> Opponent's number</div>
+        <div class="color-item"><span class="dot red"></span> Cut BINGO letter</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ MULTIPLAYER MENU ══ -->
+  <div id="screen-menu" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" id="btn-back-menu">‹</button>
+      <h2>Multiplayer</h2>
+    </div>
+    <div class="menu-content">
+      <div class="player-name-input">
+        <label>Your Name</label>
+        <input type="text" id="input-player-name" placeholder="Enter your name..." maxlength="15" />
+      </div>
+      <button id="btn-new-game" class="btn btn-primary btn-glow menu-btn">
+        <span class="btn-icon">➕</span>
+        NEW GAME
+        <small>Create a room</small>
+      </button>
+      <div class="menu-divider">OR</div>
+      <button id="btn-join-game" class="btn btn-secondary menu-btn">
+        <span class="btn-icon">🔗</span>
+        JOIN GAME
+        <small>Enter Room ID</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ JOIN SCREEN ══ -->
+  <div id="screen-join" class="screen">
+    <div class="screen-header">
+      <button class="btn-back" id="btn-back-join">‹</button>
+      <h2>Join Game</h2>
+    </div>
+    <div class="join-content">
+      <div class="join-card glass-card">
+        <p class="join-subtitle">Enter the Room ID shared by your friend</p>
+        <input type="text" id="input-room-id" placeholder="XXXXXX" maxlength="6"
+               class="room-id-input" autocapitalize="characters" />
+        <button id="btn-connect" class="btn btn-primary btn-glow">
+          CONNECT
+        </button>
+        <p id="join-error" class="error-msg"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ LOBBY SCREEN ══ -->
+  <div id="screen-lobby" class="screen">
+    <div class="lobby-content">
+      <div class="lobby-card glass-card">
+        <div class="lobby-title">Room Created!</div>
+        <div class="room-id-display">
+          <label>ROOM ID</label>
+          <div class="room-id-value" id="display-room-id">------</div>
+          <button id="btn-copy-room" class="btn-copy" title="Copy Room ID">📋 Copy</button>
+        </div>
+        <div class="waiting-animation">
+          <div class="waiting-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="waiting-text" id="lobby-status">Waiting for opponent to join…</p>
+        </div>
+        <div class="connection-tip">
+          <span>📡</span> Share the Room ID with your friend on the same WiFi
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════ BOARD SETUP SCREEN ══ -->
+  <div id="screen-setup" class="screen">
+    <div class="screen-header no-back">
+      <h2>Setup Your Board</h2>
+      <div id="setup-opponent-status" class="opponent-status"></div>
+    </div>
+    <div class="setup-content">
+      <div class="bingo-header">
+        <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
+      </div>
+      <div id="setup-grid" class="bingo-grid setup-grid"></div>
+      <div class="setup-info">
+        <span id="setup-filled-count">0</span>/25 numbers filled
+      </div>
+      <button id="btn-start-game" class="btn btn-primary btn-glow" disabled>
+        ✅ START GAME
+      </button>
+      <p id="setup-error" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ GAME SCREEN ══ -->
+  <div id="screen-game" class="screen">
+    <!-- Turn indicator bar -->
+    <div id="turn-bar" class="turn-bar">
+      <span id="turn-text">Your Turn!</span>
+    </div>
+
+    <!-- BINGO letters -->
+    <div class="game-bingo-row">
+      <div class="bingo-letters" id="my-bingo-letters">
+        <span id="my-B" class="bingo-ltr">B</span>
+        <span id="my-I" class="bingo-ltr">I</span>
+        <span id="my-N" class="bingo-ltr">N</span>
+        <span id="my-G" class="bingo-ltr">G</span>
+        <span id="my-O" class="bingo-ltr">O</span>
+      </div>
+      <div class="bingo-letters" id="opp-bingo-letters">
+        <span id="opp-B" class="bingo-ltr">B</span>
+        <span id="opp-I" class="bingo-ltr">I</span>
+        <span id="opp-N" class="bingo-ltr">N</span>
+        <span id="opp-G" class="bingo-ltr">G</span>
+        <span id="opp-O" class="bingo-ltr">O</span>
+      </div>
+    </div>
+
+    <!-- Boards -->
+    <div class="boards-wrapper">
+      <!-- My Board -->
+      <div class="board-section">
+        <div class="board-label" id="my-board-label">MY BOARD</div>
+        <div class="bingo-header small">
+          <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
+        </div>
+        <div id="my-board" class="bingo-grid game-grid"></div>
+      </div>
+
+      <!-- Opponent Board -->
+      <div class="board-section">
+        <div class="board-label" id="opp-board-label">OPPONENT</div>
+        <div class="bingo-header small">
+          <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
+        </div>
+        <div id="opp-board" class="bingo-grid game-grid"></div>
+      </div>
+    </div>
+
+    <!-- Connection status -->
+    <div id="connection-status" class="connection-status connected">🟢 Connected</div>
+  </div>
+
+  <!-- ══════════════════════════════ WINNER SCREEN ══ -->
+  <div id="screen-winner" class="screen">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="winner-content">
+      <div class="winner-trophy">🏆</div>
+      <div class="winner-title" id="winner-title">BINGO!</div>
+      <div class="winner-name" id="winner-name">Player 1 Wins!</div>
+      <div class="winner-subtitle">WINNER WINNER BINGO DINNER!</div>
+      <button id="btn-play-again" class="btn btn-primary btn-glow">
+        🔄 PLAY AGAIN
+      </button>
+      <button id="btn-home" class="btn btn-secondary">
+        🏠 HOME
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
